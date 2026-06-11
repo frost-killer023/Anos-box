@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --font-sans: var(--app-font-sans);
+  --font-mono: var(--app-font-mono);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+:root {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --border: 240 10% 15%;
+  --primary: 260 100% 60%;
+  --primary-foreground: 0 0% 100%;
+  --destructive: 0 100% 50%;
+  --muted: 240 10% 10%;
+  --muted-foreground: 240 5% 60%;
+  --radius: 0.5rem;
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-mono: Menlo, monospace;
+}
+
+html, .dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-black text-white font-sans antialiased; }
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(200%); }
+}
