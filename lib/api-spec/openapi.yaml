@@ -3,20 +3,21 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AnosBox file hosting API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: files
+    description: File operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +25,35 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /files/stats:
+    get:
+      operationId: getFileStats
+      tags: [files]
+      summary: Get upload statistics
+      responses:
+        "200":
+          description: Statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FileStats"
+
+  /files/recent:
+    get:
+      operationId: getRecentFiles
+      tags: [files]
+      summary: Get recently uploaded files
+      responses:
+        "200":
+          description: List of recent files
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FileRecord"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +64,39 @@ components:
       required:
         - status
 
+    FileRecord:
+      type: object
+      properties:
+        filename:
+          type: string
+        originalName:
+          type: string
+        size:
+          type: integer
+        mimeType:
+          type: string
+        url:
+          type: string
+        uploadedAt:
+          type: string
+      required:
+        - filename
+        - originalName
+        - size
+        - mimeType
+        - url
+        - uploadedAt
+
+    FileStats:
+      type: object
+      properties:
+        totalFiles:
+          type: integer
+        totalSize:
+          type: integer
+        totalSizeFormatted:
+          type: string
+      required:
+        - totalFiles
+        - totalSize
+        - totalSizeFormatted

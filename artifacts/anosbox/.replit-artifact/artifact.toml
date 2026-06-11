@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AnosBox"
+version = "1.0.0"
+id = "artifacts/anosbox"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19026
+
+[services.development]
+run = "pnpm --filter @workspace/anosbox run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/anosbox", "run", "build" ]
+publicDir = "artifacts/anosbox/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19026"
+BASE_PATH = "/"
